@@ -11,9 +11,9 @@ DOMAIN-SUFFIX,dspsdk.pinduoduo.com,REJECT-DICT
 DOMAIN-SUFFIX,adim.pinduoduo.com,REJECT-DICT
 
 # 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道，强制核心接口回退标准 HTTPS
-DOMAIN,titan.pinduoduo.com,REJECT-DICT
+DOMAIN-SUFFIX,titan.pinduoduo.com,REJECT-DICT
 
-DOMAIN-SUFFIX,titan-mt.pinduoduo.com,REJECT
+DOMAIN,titan-mt.pinduoduo.com,REJECT
 DOMAIN,titan.yangkeduo.com,REJECT
 DOMAIN,titan-a.pinduoduo.com,REJECT
 DOMAIN,titan-b.pinduoduo.com,REJECT
@@ -37,7 +37,7 @@ DOMAIN,abtk.pinduoduo.com,REJECT
 DOMAIN,apm.pinduoduo.com,REJECT
 DOMAIN,apm-a.pinduoduo.com,REJECT
 
-URL-REGEX,^https:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash,REJECT-DICT
+URL-REGEX,^https:\/\/api\.pinduoduo\.com\/api\/cappuccino\/splash,REJECT-DICT
 
 URL-REGEX,^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/unrated_order_for_unreceived_tab\?,REJECT-DICT
 URL-REGEX,^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/query_order_list_tabs_element\?,REJECT-DICT
@@ -70,7 +70,6 @@ AND,((URL-REGEX, "^http:\/\/\d{1,3}(\.\d{1,3}){3}\/d4\?appid=\d+&os=\d+&clientVe
 [Rewrite]
 ^https?:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather(?:\?.*)?$ mock-response-body data-type=json data="{\"newer_index_banner\":{\"valid_data\":false},\"push_banner\":{\"valid_data\":false}}" status-code=200
 ^https?:\/\/api\.pinduoduo\.com\/api\/light\/live_tab\/query\/live_red_dot(?:\?.*)?$ mock-response-body data-type=json data="{\"success\":true,\"error_code\":1000000,\"result\":{\"red_dot_result_list\":[]}}" status-code=200
-^https?:\/\/api\.pinduoduo\.com\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\/ mock-response-body data-type=json data="{\"result\":{\"list\":[]},\"list\":[]}" status-code=200
 ^https?:\/\/api\.pinduoduo\.com\/api\/(?:oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup)(?:\?.*)?$ mock-response-body data-type=json data="{}" status-code=200
 
 # ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? response-body-json-del result.dy_module.irregular_banner_dy result.icon_set result.search_bar_hot_query
@@ -90,5 +89,8 @@ AND,((URL-REGEX, "^http:\/\/\d{1,3}(\.\d{1,3}){3}\/d4\?appid=\d+&os=\d+&clientVe
 ^https:\/\/api\.pinduoduo\.com\/order\/ response-body-json-del marketing_banner_vo shipping.banner_above_recommend
 ^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/order_list_v4\? response-body-json-jq '.orders |= map(.order_buttons |= map(del(.order_growth_tip)))'
 
+[Script]
+http-response ^https:\/\/m\.pinduoduo\.net\/mdkd\/package\?from_app_scan script-path=https://raw.githubusercontent.com/jianh-ai/loom/main/pdd/remove.js, requires-body=true, tag=取件页面广告
+
 [MitM]
-hostname=api.pinduoduo.com,api.yangkeduo.com
+hostname=api.pinduoduo.com,m.pinduoduo.com
