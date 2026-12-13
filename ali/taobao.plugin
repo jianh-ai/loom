@@ -6,10 +6,10 @@
 #!date=2026-12-11
 
 [Argument]
-hide_home_icon_bar = switch,true,tag=首页隐藏金刚区图标栏,desc=开启后移除首页「淘宝秒杀 / 阿里拍卖」图标栏
+hide_home_icon_bar = switch,true,tag=隐藏「频道栏」,desc=开启后移除首页搜索下方图标栏
 tab_hide_shangou = switch,true,tag=隐藏顶栏「闪购」,desc=开启后移除首页顶栏「闪购」频道
 tab_hide_guobu = switch,true,tag=隐藏顶栏「国补」,desc=开启后移除首页顶栏「国补」频道
-tab_hide_double12 = switch,true,tag=隐藏顶栏「双12」,desc=开启后移除首页顶栏「双12 / 大促」频道
+tab_hide_double12 = switch,true,tag=隐藏顶栏「双12」,desc=开启后移除首页顶栏「双12」频道
 tab_hide_fliggy = switch,true,tag=隐藏顶栏「飞猪」,desc=开启后移除首页顶栏「飞猪」频道
 tab_hide_chuanda = switch,true,tag=隐藏顶栏「穿搭」,desc=开启后移除首页顶栏「穿搭」频道
 tab_hide_jujia = switch,true,tag=隐藏顶栏「居家」,desc=开启后移除首页顶栏「居家」频道
@@ -24,7 +24,7 @@ tab_hide_qiche = switch,true,tag=隐藏顶栏「汽车」,desc=开启后移除�
 tab_hide_yuanchandi = switch,true,tag=隐藏顶栏「原产地」,desc=开启后移除首页顶栏「原产地」频道
 tab_hide_shepin = switch,true,tag=隐藏顶栏「奢品」,desc=开启后移除首页顶栏「奢品」频道
 tab_hide_chaowan = switch,true,tag=隐藏顶栏「潮玩」,desc=开启后移除首页顶栏「潮玩」频道
-mine_hide_coupon_card = switch,true,tag=我的淘宝隐藏「领券中心」,desc=开启后移除我的淘宝「领券中心」卡片，关闭即可恢复显示
+mine_hide_coupon_card = switch,true,tag=隐藏「领券中心」,desc=开启后移除我的淘宝「领券中心」卡片
 
 [Rule]
 AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E6%B7%98%E5%AE%9D*")),REJECT
@@ -86,7 +86,6 @@ URL-REGEX,^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileserv
 URL-REGEX,^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv,REJECT
 URL-REGEX,^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(allresource|predict),REJECT
 
-
 # 搜索净化
 # ^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.relationrecommend.wirelessrecommend.recommend,REJECT-DICT
 
@@ -119,7 +118,7 @@ URL-REGEX,^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(allres
 
 # ^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get response-body-json-jq '.data.containers.splash_home_base.base.sections[]?.bizData["taobao-splash"].data[]? |= (.waitTime="0"|.times="0"|.hotStart="false"|.haveVoice="false"|.hideTBLogo="false"|.enable4G="false"|.coldStart="false"|.startTime="3818332800000"|.endTime="3818419199000"|.gmtStart="2090-12-31 00:00:00"|.gmtEnd="2090-12-31 23:59:59"|.gmtStartMs="3818332800000"|.gmtEndMs="3818419199000"|.imgUrl=""|.videoUrl="")'
 # ^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json response-body-json-jq '(.res.images = []) | (.res.videos = []) | (.enable = false) | (.mainRes.images = [])'
-# ^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.cloudvideo\.video\.query response-body-json-jq '.data |= (.duration="0" | .resources=[] | .caches=[] | .respTimeInMs="3818332800000")'
+^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.cloudvideo\.video\.query response-body-json-jq '.data |= (.duration="0" | .resources=[] | .caches=[] | .respTimeInMs="3818332800000")'
 
 
 [Script]
