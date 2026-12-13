@@ -6,7 +6,7 @@
 #!date=2026-12-11
 
 [Argument]
-hide_home_icon_bar = switch,true,tag=首页隐藏金刚区图标栏,desc=开启后移除首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏
+hide_home_icon_bar = switch,true,tag=首页隐藏金刚区图标栏,desc=开启后移除首页「淘宝秒杀 / 阿里拍卖」图标栏
 tab_hide_shangou = switch,true,tag=隐藏顶栏「闪购」,desc=开启后移除首页顶栏「闪购」频道
 tab_hide_guobu = switch,true,tag=隐藏顶栏「国补」,desc=开启后移除首页顶栏「国补」频道
 tab_hide_double12 = switch,true,tag=隐藏顶栏「双12」,desc=开启后移除首页顶栏「双12 / 大促」频道
