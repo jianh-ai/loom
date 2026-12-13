@@ -7,13 +7,13 @@
 #!date=2026-12-13
 
 [Rule]
-
 DOMAIN-SUFFIX,dspsdk.pinduoduo.com,REJECT-DICT
 DOMAIN-SUFFIX,adim.pinduoduo.com,REJECT-DICT
 
 # 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道，强制核心接口回退标准 HTTPS
 DOMAIN,titan.pinduoduo.com,REJECT-DICT
-DOMAIN,titan-mt.pinduoduo.com,REJECT
+
+DOMAIN-SUFFIX,titan-mt.pinduoduo.com,REJECT
 DOMAIN,titan.yangkeduo.com,REJECT
 DOMAIN,titan-a.pinduoduo.com,REJECT
 DOMAIN,titan-b.pinduoduo.com,REJECT
@@ -24,12 +24,6 @@ DOMAIN,titan-v2.pinduoduo.com,REJECT
 DOMAIN,titan-ws.pinduoduo.com,REJECT
 DOMAIN,titan-im.yangkeduo.com,REJECT
 DOMAIN,titan-mt.yangkeduo.com,REJECT
-DOMAIN,longlink.pinduoduo.com,REJECT
-DOMAIN,longlink.yangkeduo.com,REJECT
-DOMAIN,quic.pinduoduo.com,REJECT
-DOMAIN,api-ipv6.pinduoduo.com,REJECT
-DOMAIN,api-ipv6.yangkeduo.com,REJECT
-DOMAIN,xg.pinduoduo.com,REJECT
 
 # 埋点与 APM 性能日志拦截（放行 cdl-1 / cdl-p2 页面组件包 CDN）
 DOMAIN,th.pinduoduo.com,REJECT
@@ -42,12 +36,6 @@ DOMAIN,ta.yangkeduo.com,REJECT
 DOMAIN,abtk.pinduoduo.com,REJECT
 DOMAIN,apm.pinduoduo.com,REJECT
 DOMAIN,apm-a.pinduoduo.com,REJECT
-
-# URL-REGEX,^https?:\/\/video-dsp\.pddpic\.com\/market-dsp-video\/,REJECT-DICT
-# URL-REGEX,^https?:\/\/t-dsp\.pinduoduo\.com\/dspcb\/i\/mrk_union,REJECT-DICT
-# URL-REGEX,^https?:\/\/images(-\d?)\.pinduoduo\.com\/mrk\/,REJECT-DICT
-# URL-REGEX,^https?:\/\/images\.pinduoduo\.com\/marketing_api\/,REJECT-DICT
-
 
 URL-REGEX,^https:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash,REJECT-DICT
 
